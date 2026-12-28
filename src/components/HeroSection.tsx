@@ -6,7 +6,7 @@ import { portfolio } from '@/data/portfolio';
 import { AnimatedStars } from './AnimatedStars';
 import { useLanguage } from './LanguageProvider';
 
-const roles = [['WEB', 'DEVELOPER'], ['DESIGN', 'GRAPHIC'], ['CONTENT', 'CREATOR']];
+const roleKeys = [['role.web'], ['role.design'], ['role.content']];
 
 export function HeroSection({ onContact }: { onContact: () => void }) {
   const { t } = useLanguage();
@@ -15,11 +15,11 @@ export function HeroSection({ onContact }: { onContact: () => void }) {
 
   useEffect(() => {
     if (paused) return;
-    const timer = setInterval(() => setRole((value) => (value + 1) % roles.length), 3200);
+    const timer = setInterval(() => setRole((value) => (value + 1) % roleKeys.length), 3200);
     return () => clearInterval(timer);
   }, [paused]);
 
-  const currentRole = roles[role];
+  const currentRole = t(roleKeys[role][0]);
 
   return <section id="top" className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-[76px] pb-5 md:pt-[84px] md:pb-7 lg:h-[100svh] lg:min-h-[600px] lg:max-h-[820px]">
     <AnimatedStars />
@@ -28,14 +28,14 @@ export function HeroSection({ onContact }: { onContact: () => void }) {
         initial={{ opacity: 0, y: 24, scale: .985 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ delay: 1.05, duration: .8, ease: [.22, 1, .36, 1] }}
-        className="pointer-events-none absolute bottom-[6%] right-[3%] z-0 h-[46svh] max-h-[640px] w-auto aspect-[.72] sm:h-[52svh] lg:h-[calc(100svh-120px)]"
+        className="pointer-events-none absolute bottom-0 right-[8%] z-0 h-[58svh] max-h-[680px] w-auto aspect-[.72] sm:h-[66svh] lg:right-[14%] lg:h-[82svh] xl:right-[16%]"
       >
-        <motion.div animate={{ rotate: 360 }} transition={{ duration: 35, repeat: Infinity, ease: 'linear' }} className="absolute right-[5%] top-[4%] h-[72%] w-[85%] rounded-full hero-orb" />
-        <motion.div animate={{ rotate: -360 }} transition={{ duration: 28, repeat: Infinity, ease: 'linear' }} className="absolute right-[17%] top-[14%] h-[54%] w-[62%] rounded-[48%] border border-[color:var(--line)]" />
-        <div className="absolute bottom-[7%] right-[12%] h-[65%] w-[70%] rounded-full bg-[radial-gradient(circle_at_35%_30%,color-mix(in_srgb,var(--silver)_50%,transparent),transparent_28%),radial-gradient(circle_at_70%_65%,color-mix(in_srgb,#8ea8d5_22%,transparent),transparent_45%)]" />
-        <img src="/images/hero-portrait.png" alt="Rafi Budiansyah" className="absolute inset-0 z-[2] h-full w-full object-contain object-bottom [mask-image:radial-gradient(ellipse_at_55%_40%,black_50%,transparent_88%),linear-gradient(to_bottom,black_76%,transparent_100%)] [mask-composite:intersect]" />
-        <div className="absolute right-[20%] top-[18%] h-[25%] w-[28%] rounded-full border border-[color:var(--silver)]/25 bg-[color:var(--silver)]/10 backdrop-blur-md" />
-        <div className="absolute bottom-0 right-[15%] z-[3] h-[34%] w-[90%] bg-gradient-to-t from-[color:var(--ink)] via-[color:var(--ink)]/60 to-transparent" />
+        <motion.div animate={{ rotate: 360 }} transition={{ duration: 35, repeat: Infinity, ease: 'linear' }} className="hero-orb absolute left-1/2 top-[23%] h-[58%] w-[88%] -translate-x-1/2 rounded-full" />
+        <motion.div animate={{ rotate: -360 }} transition={{ duration: 28, repeat: Infinity, ease: 'linear' }} className="absolute left-1/2 top-[31%] h-[43%] w-[66%] -translate-x-1/2 rounded-[48%] border border-[color:var(--line)]" />
+        <div className="absolute left-1/2 top-[25%] h-[63%] w-[82%] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_50%_38%,color-mix(in_srgb,var(--silver)_34%,transparent),transparent_42%),radial-gradient(circle_at_50%_65%,color-mix(in_srgb,#8ea8d5_24%,transparent),transparent_68%)]" />
+        <img src="/images/hero-portrait.png" alt="Rafi Budiansyah" className="absolute inset-0 z-[2] h-full w-full object-contain object-bottom [mask-image:radial-gradient(ellipse_at_50%_42%,black_54%,transparent_92%),linear-gradient(to_top,transparent_0%,black_18%)] [mask-composite:intersect]" />
+        <div className="absolute left-1/2 top-[29%] h-[21%] w-[30%] -translate-x-1/2 rounded-full border border-[color:var(--silver)]/25 bg-[color:var(--silver)]/10 backdrop-blur-md" />
+        <div className="absolute bottom-0 left-1/2 z-[3] h-[24%] w-[92%] -translate-x-1/2 bg-gradient-to-t from-[color:var(--ink)] via-[color:var(--ink)]/55 to-transparent" />
       </motion.div>
 
       <span className="pointer-events-none absolute right-[12%] top-[38%] z-10 text-3xl text-[color:var(--silver)] animate-pulse md:text-4xl">✦</span>
@@ -49,10 +49,10 @@ export function HeroSection({ onContact }: { onContact: () => void }) {
         onMouseLeave={() => setPaused(false)}
         className="relative z-10 flex min-h-0 flex-1 flex-col justify-center gap-3.5 md:gap-4"
       >
-        <div className="display min-h-[10.8rem] text-[clamp(3.2rem,min(8.2vw,13.5vh),7.6rem)] leading-[0.88] md:min-h-[16rem]">
+        <div className="display min-h-[4.2rem] whitespace-nowrap text-[clamp(2.4rem,5.2vw,5.2rem)] leading-[1.0] md:min-h-[5.5rem]">
           <AnimatePresence mode="wait">
             <motion.div key={role} initial={{ y: 40, opacity: 0, filter: 'blur(10px)' }} animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }} exit={{ y: -40, opacity: 0, filter: 'blur(10px)' }} transition={{ duration: .62, ease: [.22, 1, .36, 1] }}>
-              {currentRole[0]}<br /><span className="hero-role-gradient">{currentRole[1]}</span>
+              <span className="hero-role-gradient">{currentRole}</span>
             </motion.div>
           </AnimatePresence>
         </div>

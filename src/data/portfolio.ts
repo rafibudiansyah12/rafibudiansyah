@@ -15,6 +15,20 @@ export const portfolio = {
   tools: ['Laravel','Next.js','TypeScript','Tailwind CSS','Figma','Supabase','Git & GitHub','Docker'],
   education: [['Bachelor of Informatics Engineering (S1)','Universitas Indraprasta PGRI · 2024 – Present'],['Google Student Ambassador 2026 & Juara 2 Gen Z EduAI','Google & Penerbit Erlangga · 2026']],
   process: [['DISCOVER','Understand goals, users, and core problem deeply.','search'],['DEFINE','Map architecture, flows, and clear technical direction.','target'],['DESIGN','Craft refined interfaces, systems, and micro-interactions.','pen'],['DEVELOP','Engineer clean, responsive, animated production code.','code'],['DELIVER','Test, optimize, deploy to Vercel, and iterate smoothly.','rocket']],
+  experience: [
+    { idRole: 'Pemilik', enRole: 'Owner', company: 'Twish Technology & Twish Design', dateId: '2023 – Sekarang', dateEn: '2023 – Present' },
+    { idRole: 'Staf Gudang & Sales Boy PRJ', enRole: 'Warehouse Staff & Sales Boy PRJ', company: 'PT [NAMA_PT]', dateId: '2024', dateEn: '2024' },
+    { idRole: 'Pekerja Harian', enRole: 'Daily Worker', company: 'Shopee Express Depok DC', dateId: '2024', dateEn: '2024' },
+    { idRole: 'Staf Gudang & Sales Boy PRJ', enRole: 'Warehouse Staff & Sales Boy PRJ', company: 'PT [NAMA_PT]', dateId: '2023', dateEn: '2023' },
+    { idRole: 'Penulis Konten', enRole: 'Content Writer', company: 'Gila Teknologi', dateId: '2022 – 2023', dateEn: '2022 – 2023' },
+    { idRole: 'Magang Industri', enRole: 'Industrial Internship', company: 'Access Comp', dateId: '2022', dateEn: '2022' }
+  ],
+  awards: [
+    { idTitle: 'Lulusan Terbaik Ke-3 Teknik Komputer dan Jaringan 2023', enTitle: '3rd Best Graduate of Computer and Network Engineering 2023', issuer: 'SMK Muhammadiyah Belik', url: '' },
+    { idTitle: 'Sertifikasi KKNI BNSP Level 2 Teknik Komputer dan Jaringan 2023', enTitle: 'KKNI BNSP Level Two Computer and Network Engineering 2023', issuer: 'SMK Muhammadiyah Belik', url: '' },
+    { idTitle: 'Sertifikat Magang Industri Access Comp', enTitle: 'Access Comp Industrial Internship Certificate', issuer: 'Access Comp', url: '' },
+    { idTitle: 'Sertifikat Pengembangan Web Front-End', enTitle: 'Front-End Web Development Certificate', issuer: 'My Skill', url: '' }
+  ],
   contact: { email: 'contact@rafibudiansyah.my.id', phoneDisplay: 'WhatsApp Inquiry', whatsappUrl: 'https://wa.me/628123456789', location: 'Depok, Jawa Barat, Indonesia', website: 'rafibudiansyah.my.id' },
   socials: [['GitHub','https://github.com/'],['LinkedIn','https://linkedin.com/'],['Instagram','https://instagram.com/'],['YouTube','https://youtube.com/']]
 };
