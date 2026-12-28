@@ -1,0 +1,3 @@
+'use client';
+import { useEffect, useState } from 'react'; import { Moon, Sun } from 'lucide-react';
+export function ThemeToggle(){const [theme,setTheme]=useState<'dark'|'light'>('dark');const [mounted,setMounted]=useState(false);useEffect(()=>{setTheme((document.documentElement.dataset.theme as 'dark'|'light')||'dark');setMounted(true)},[]);const toggle=()=>{const next=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('rafi-theme',next);setTheme(next)};return <button aria-label={`Switch to ${theme==='dark'?'light':'dark'} theme`} onClick={toggle} className="theme-toggle">{mounted&&theme==='dark'?<Sun size={17}/>:<Moon size={17}/>}</button>}
