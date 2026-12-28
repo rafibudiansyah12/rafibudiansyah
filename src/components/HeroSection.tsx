@@ -1,4 +1,74 @@
 'use client';
-import { useEffect, useState } from 'react'; import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'; import { ArrowDown, ArrowUpRight } from 'lucide-react'; import { portfolio } from '@/data/portfolio'; import { AnimatedStars } from './AnimatedStars'; import { useLanguage } from './LanguageProvider';
-const roles=[['WEB','DEVELOPER'],['DESIGN','GRAPHIC'],['CONTENT','CREATOR']];
-export function HeroSection({onContact}:{onContact:()=>void}){const {scrollY}=useScroll();const {t}=useLanguage();const titleY=useTransform(scrollY,[0,700],[0,110]);const orbY=useTransform(scrollY,[0,700],[0,-70]);const [role,setRole]=useState(0);const [paused,setPaused]=useState(false);useEffect(()=>{if(paused)return;const timer=setInterval(()=>setRole(value=>(value+1)%roles.length),3200);return()=>clearInterval(timer)},[paused]);const current=roles[role];return <section id="top" className="relative min-h-[820px] overflow-hidden hero-mesh"><AnimatedStars/><div className="max-w-[1280px] mx-auto px-8 pt-24 md:pt-28 relative min-h-[820px] z-10"><motion.div initial={{opacity:0,y:-24}} animate={{opacity:1,y:0}} transition={{delay:1.12,duration:.7,ease:[.22,1,.36,1]}} className="eyebrow">{t('hero.eyebrow')}</motion.div><motion.div style={{y:orbY}} animate={{y:[-10,10,-10]}} transition={{duration:8,repeat:Infinity,ease:'easeInOut'}} className="absolute right-[7%] top-[112px] w-[45%] h-[590px] opacity-90"><motion.div animate={{rotate:[0,360]}} transition={{duration:35,repeat:Infinity,ease:'linear'}} className="absolute right-[5%] top-[4%] w-[85%] h-[72%] rounded-full hero-orb"/><motion.div animate={{rotate:[360,0]}} transition={{duration:28,repeat:Infinity,ease:'linear'}} className="absolute right-[17%] top-[14%] w-[62%] h-[54%] rounded-[48%] border border-[color:var(--line)]"/><div className="absolute right-[12%] bottom-[7%] w-[70%] h-[65%] rounded-full bg-[radial-gradient(circle_at_35%_30%,color-mix(in_srgb,var(--silver)_50%,transparent),transparent_28%),radial-gradient(circle_at_70%_65%,color-mix(in_srgb,#8ea8d5_22%,transparent),transparent_45%)] blur-[1px]"/><img src="/images/hero-portrait.png" alt="Rafi Budiansyah" className="absolute inset-0 z-[2] h-full w-full object-contain object-center [mask-image:radial-gradient(ellipse_at_55%_40%,black_50%,transparent_88%),linear-gradient(to_bottom,black_76%,transparent_100%)] [mask-composite:intersect]"/><div className="absolute right-[20%] top-[18%] w-[28%] h-[25%] rounded-full border border-[color:var(--silver)]/25 bg-[color:var(--silver)]/10 backdrop-blur-md"/><div className="absolute right-[15%] bottom-0 w-[90%] h-[34%] bg-gradient-to-t from-[color:var(--ink)] via-[color:var(--ink)]/60 to-transparent z-[3]"/></motion.div><span className="absolute right-[12%] top-[37%] text-4xl text-[color:var(--silver)] animate-pulse">✦</span><motion.div style={{y:titleY}} className="relative z-10 mt-5" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)}><div className="min-h-[17rem] md:min-h-[23rem] display text-[clamp(5rem,12vw,10.5rem)]"><AnimatePresence mode="wait"><motion.div key={role} initial={{y:40,opacity:0,filter:'blur(12px)'}} animate={{y:0,opacity:1,filter:'blur(0px)'}} exit={{y:-40,opacity:0,filter:'blur(12px)'}} transition={{duration:.65,ease:[.22,1,.36,1]}}>{current[0]}<br/><span className="hero-role-gradient">{current[1]}</span></motion.div></AnimatePresence></div><div className="mt-4 flex flex-wrap items-center gap-2"><span className="eyebrow mr-1">{t('hero.roles')}</span>{roles.map((item,index)=><button key={item[0]} onClick={()=>setRole(index)} className={`role-pill ${index===role?'active':''}`}>{item[0]} / {item[1]}{index===role&&<motion.span layoutId="role-timer" className="role-timer"/>}</button>)}</div></motion.div><motion.div initial={{opacity:0,y:28}} animate={{opacity:1,y:0}} transition={{delay:1.45,duration:.75,ease:[.22,1,.36,1]}} className="absolute bottom-[110px] left-8 max-w-md"><p className="text-[15px] leading-6 text-[color:var(--ash)]">{t('hero.intro')}</p><div className="mt-7 flex flex-wrap gap-4"><a href="#work" className="button-shine inline-flex items-center gap-3 rounded-md px-5 py-3 text-[11px] font-semibold tracking-[.1em]">{t('hero.view')} <ArrowUpRight size={15}/></a><a href="/resume.pdf" className="inline-flex items-center gap-2 text-[12px] tracking-[.12em] text-[color:var(--ash)] hover:text-[color:var(--silver)]">{t('hero.resume')} <ArrowDown size={14}/></a></div></motion.div><motion.button initial={{opacity:0,x:20}} animate={{opacity:1,x:0}} transition={{delay:1.55}} onClick={onContact} className="absolute bottom-[130px] right-8 text-right"><span className="eyebrow">{t('hero.available')}</span><strong className="display block text-4xl">{portfolio.hero.availability}</strong><span className="eyebrow text-[color:var(--silver)]">{t('hero.projects')} ↗</span></motion.button><div className="scroll-invite"><span>{t('hero.scroll')}</span><span className="scroll-line"/></div></div></section>}
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { portfolio } from '@/data/portfolio';
+import { AnimatedStars } from './AnimatedStars';
+import { useLanguage } from './LanguageProvider';
+
+const roles = [['WEB', 'DEVELOPER'], ['DESIGN', 'GRAPHIC'], ['CONTENT', 'CREATOR']];
+
+export function HeroSection({ onContact }: { onContact: () => void }) {
+  const { t } = useLanguage();
+  const [role, setRole] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = setInterval(() => setRole((value) => (value + 1) % roles.length), 3200);
+    return () => clearInterval(timer);
+  }, [paused]);
+
+  const currentRole = roles[role];
+
+  return <section id="top" className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-[76px] pb-5 md:pt-[84px] md:pb-7 lg:h-[100svh] lg:min-h-[600px] lg:max-h-[820px]">
+    <AnimatedStars />
+    <div className="relative z-10 mx-auto flex min-h-0 w-full max-w-[1280px] flex-1 flex-col justify-between px-5 md:px-8">
+      <motion.div
+        initial={{ opacity: 0, y: 24, scale: .985 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ delay: 1.05, duration: .8, ease: [.22, 1, .36, 1] }}
+        className="pointer-events-none absolute bottom-[6%] right-[3%] z-0 h-[46svh] max-h-[640px] w-auto aspect-[.72] sm:h-[52svh] lg:h-[calc(100svh-120px)]"
+      >
+        <motion.div animate={{ rotate: 360 }} transition={{ duration: 35, repeat: Infinity, ease: 'linear' }} className="absolute right-[5%] top-[4%] h-[72%] w-[85%] rounded-full hero-orb" />
+        <motion.div animate={{ rotate: -360 }} transition={{ duration: 28, repeat: Infinity, ease: 'linear' }} className="absolute right-[17%] top-[14%] h-[54%] w-[62%] rounded-[48%] border border-[color:var(--line)]" />
+        <div className="absolute bottom-[7%] right-[12%] h-[65%] w-[70%] rounded-full bg-[radial-gradient(circle_at_35%_30%,color-mix(in_srgb,var(--silver)_50%,transparent),transparent_28%),radial-gradient(circle_at_70%_65%,color-mix(in_srgb,#8ea8d5_22%,transparent),transparent_45%)]" />
+        <img src="/images/hero-portrait.png" alt="Rafi Budiansyah" className="absolute inset-0 z-[2] h-full w-full object-contain object-bottom [mask-image:radial-gradient(ellipse_at_55%_40%,black_50%,transparent_88%),linear-gradient(to_bottom,black_76%,transparent_100%)] [mask-composite:intersect]" />
+        <div className="absolute right-[20%] top-[18%] h-[25%] w-[28%] rounded-full border border-[color:var(--silver)]/25 bg-[color:var(--silver)]/10 backdrop-blur-md" />
+        <div className="absolute bottom-0 right-[15%] z-[3] h-[34%] w-[90%] bg-gradient-to-t from-[color:var(--ink)] via-[color:var(--ink)]/60 to-transparent" />
+      </motion.div>
+
+      <span className="pointer-events-none absolute right-[12%] top-[38%] z-10 text-3xl text-[color:var(--silver)] animate-pulse md:text-4xl">✦</span>
+      <span className="pointer-events-none absolute bottom-[31%] right-[31%] z-10 text-lg text-[color:var(--silver)]/80 animate-pulse">✦</span>
+
+      <motion.div
+        initial={{ opacity: 0, y: 36 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.12, duration: .85, ease: [.22, 1, .36, 1] }}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        className="relative z-10 flex min-h-0 flex-1 flex-col justify-center gap-3.5 md:gap-4"
+      >
+        <div className="display min-h-[10.8rem] text-[clamp(3.2rem,min(8.2vw,13.5vh),7.6rem)] leading-[0.88] md:min-h-[16rem]">
+          <AnimatePresence mode="wait">
+            <motion.div key={role} initial={{ y: 40, opacity: 0, filter: 'blur(10px)' }} animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }} exit={{ y: -40, opacity: 0, filter: 'blur(10px)' }} transition={{ duration: .62, ease: [.22, 1, .36, 1] }}>
+              {currentRole[0]}<br /><span className="hero-role-gradient">{currentRole[1]}</span>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+        <p className="max-w-md text-sm leading-6 text-[color:var(--ash)] md:text-[15px]">{t('hero.intro')}</p>
+      </motion.div>
+
+      <div className="relative z-10 flex shrink-0 items-end justify-between gap-5 pb-7 md:gap-6 md:pb-8">
+        <div className="flex flex-wrap items-center gap-3 md:gap-4">
+          <a href="#work" className="button-shine inline-flex items-center gap-3 rounded-md px-5 py-3 text-[11px] font-semibold tracking-[.1em]">{t('hero.view')} <ArrowUpRight size={15} /></a>
+          <a href="/resume.pdf" className="inline-flex items-center gap-2 text-[12px] tracking-[.12em] text-[color:var(--ash)] hover:text-[color:var(--silver)]">{t('hero.resume')} <ArrowDown size={14} /></a>
+        </div>
+        <motion.button initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.52, duration: .65 }} onClick={onContact} className="text-right">
+          <span className="eyebrow">{t('hero.available')}</span><strong className="display block text-3xl md:text-4xl">{portfolio.hero.availability}</strong><span className="eyebrow text-[color:var(--silver)]">{t('hero.projects')} ↗</span>
+        </motion.button>
+      </div>
+      <div className="scroll-invite hidden sm:flex"><span>{t('hero.scroll')}</span><span className="scroll-line" /></div>
+    </div>
+  </section>;
+}
