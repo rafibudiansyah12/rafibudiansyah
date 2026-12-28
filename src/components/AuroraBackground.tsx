@@ -1,0 +1,1 @@
+export function AuroraBackground(){return <div aria-hidden="true" className="aurora-layer"><span className="aurora-blob aurora-one"/><span className="aurora-blob aurora-two"/><span className="aurora-blob aurora-three"/><span className="aurora-blob aurora-four"/></div>}
